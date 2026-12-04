@@ -7,39 +7,43 @@
   <title>aol25.com - Welcome!</title>
   <link rel="stylesheet" href="style.css">
 
-  <!-- Small, responsive layout rules for the 88x31 web buttons. -->
   <style>
+    /* The original 88x31 button dimensions are retained. Each display is
+       three columns wide, but the columns shrink on very narrow screens. */
     .button-row {
       display: grid;
-      grid-template-columns: repeat(2, 88px);
-      justify-content: center;
-      align-items: center;
-      gap: 7px;
-      width: min(100%, 183px);
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 6px;
+      width: min(100%, 276px);
       margin: 12px auto;
+      justify-items: center;
+      align-items: center;
     }
+    .button-row a,
     .button-row img {
       display: block;
       width: 88px;
-      height: 31px;
       max-width: 100%;
+      aspect-ratio: 88 / 31;
+      height: auto;
       object-fit: contain;
       border: 0;
     }
+    .button-row a {
+      width: 100%;
+    }
     .button-credit {
       text-align: center;
-      font-size:  x-small;
+      font-size: x-small;
       margin: 5px 0 12px;
     }
-    @media (max-width: 205px) {
-      .button-row {
-        grid-template-columns: 88px;
-        width: 88px;
-      }
+    .button-status {
+      text-align: center;
+      font-size: x-small;
+      margin: 4px 0 10px;
     }
   </style>
 </head>
-
 <body>
   <div id="page">
     <table class="masthead" width="100%" cellpadding="8" cellspacing="0" border="0">
@@ -67,13 +71,8 @@
 
     <hr>
 
-    <!-- TOP BUTTONS: two 88x31 buttons side-by-side on phones and desktops. -->
-    <div class="button-row top-buttons" aria-label="Web buttons">
-      <img src="buttons/aol_internet_explorer.gif" width="88" height="31"
-           alt="AOL Internet Explorer button">
-      <img src="buttons/aim-button-thumb.jpg" width="88" height="31"
-           alt="AIM button">
-    </div>
+    <!-- A random selection of three 88x31 buttons is inserted here. -->
+    <div class="button-row top-buttons" id="top-buttons" aria-label="Random vintage web buttons"></div>
 
     <div class="notice" align="center">
       <b>*** UNDER CONSTRUCTION ***</b><br>
@@ -88,7 +87,7 @@
         </td>
         <td valign="top">
           <p>遊びに来てくれてありがとう！</p>
-          <p>I am a doctoral researcher in theoretical particle physics in Kangawa, Japan.</p>
+          <p>I am a doctoral researcher in theoretical particle physics in Kanagawa, Japan.</p>
           <p>My interests include neutrino physics, particle phenomenology, and symmetry-based model building.</p>
           <p>Feel free to explore the links below.</p>
         </td>
@@ -126,16 +125,9 @@
 
     <hr>
 
-    <!-- FOOTER BUTTONS: four buttons in a 2x2 grid, narrow enough for phones. -->
-    <div class="button-row footer-buttons" aria-label="More classic web buttons">
-      <img src="buttons/acrobat.gif" width="88" height="31" alt="Adobe Acrobat button">
-      <img src="buttons/altavista.gif" width="88" height="31" alt="AltaVista button">
-      <img src="buttons/angelfire.gif" width="88" height="31" alt="Angelfire button">
-      <img src="buttons/any_browser.gif" width="88" height="31" alt="Any Browser button">
-    </div>
-    <p class="button-credit">
-      <small>88×31 buttons from <a href="https://anlucas.neocities.org/88x31Buttons" target="_blank" rel="noopener">A.N. Lucas's button collection</a>.</small>
-    </p>
+    <!-- Six randomly selected buttons: two rows of three. -->
+    <div class="button-row footer-buttons" id="footer-buttons" aria-label="More random vintage web buttons"></div>
+    <p class="button-status" id="button-status" aria-live="polite">Random buttons from the 88x31 collection.</p>
 
     <p class="footer" align="center">
       Best viewed at 800 x 600 resolution.<br>
@@ -143,5 +135,90 @@
       <a href="#top" onclick="window.scrollTo(0,0); return false;">Back to top</a>
     </p>
   </div>
+
+  <script>
+    (function () {
+      "use strict";
+
+      const topContainer = document.getElementById("top-buttons");
+      const footerContainer = document.getElementById("footer-buttons");
+      const status = document.getElementById("button-status");
+      const BUTTONS_PER_REFRESH = 9;
+      const ROTATE_EVERY_MS = 90 * 1000; // 1.5 minutes
+      let buttonFiles = [];
+      let previousSelection = [];
+
+      function shuffle(items) {
+        const result = items.slice();
+        for (let i = result.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [result[i], result[j]] = [result[j], result[i]];
+        }
+        return result;
+      }
+
+      function chooseFreshButtons() {
+        // Prefer a completely different set from the immediately previous display.
+        let candidates = buttonFiles.filter(file => !previousSelection.includes(file));
+        if (candidates.length < BUTTONS_PER_REFRESH) {
+          candidates = buttonFiles.slice();
+        }
+        const selection = shuffle(candidates).slice(0, BUTTONS_PER_REFRESH);
+        previousSelection = selection;
+        return selection;
+      }
+
+      function makeButton(file) {
+        const img = document.createElement("img");
+        const cleanName = file.split("/").pop().replace(/\.[^.]+$/, "").replace(/[_-]+/g, " ");
+        img.src = "buttons/" + file;
+        img.alt = cleanName + " 88x31 web button";
+        img.title = cleanName;
+        img.width = 88;
+        img.height = 31;
+        img.loading = "eager";
+        img.decoding = "async";
+        img.addEventListener("error", function () {
+          img.style.visibility = "hidden";
+        }, { once: true });
+        return img;
+      }
+
+      function renderButtons() {
+        if (buttonFiles.length === 0) {
+          status.textContent = "Button collection could not be loaded.";
+          return;
+        }
+
+        const selected = chooseFreshButtons();
+        topContainer.replaceChildren();
+        footerContainer.replaceChildren();
+
+        selected.slice(0, 3).forEach(file => topContainer.appendChild(makeButton(file)));
+        selected.slice(3, 9).forEach(file => footerContainer.appendChild(makeButton(file)));
+
+        status.textContent = "A fresh selection from the 88x31 button collection; changes every 90 seconds.";
+      }
+
+      async function startButtonRotation() {
+        try {
+          const response = await fetch("buttons.json", { cache: "no-store" });
+          if (!response.ok) throw new Error("Could not load buttons.json (HTTP " + response.status + ")");
+          const files = await response.json();
+          if (!Array.isArray(files)) throw new Error("buttons.json must contain a JSON array");
+          buttonFiles = files.filter(file => typeof file === "string" && /\.(gif|jpe?g|png|webp|avif)$/i.test(file));
+          if (buttonFiles.length === 0) throw new Error("No image filenames found in buttons.json");
+
+          renderButtons(); // New random set immediately on every page load/refresh.
+          window.setInterval(renderButtons, ROTATE_EVERY_MS); // And every 90 seconds.
+        } catch (error) {
+          console.error("Vintage button rotation:", error);
+          status.textContent = "Could not load the random button list. Check that buttons.json exists.";
+        }
+      }
+
+      startButtonRotation();
+    }());
+  </script>
 </body>
 </html>
