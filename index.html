@@ -1,83 +1,100 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
+  <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="The personal website of [Your Name] — physics, research, projects, and other things worth keeping.">
-  <meta name="theme-color" content="#111216">
-  <title>aol25.com — [Your Name]</title>
+  <meta name="description" content="The personal homepage at aol25.com.">
+  <title>aol25.com - Welcome!</title>
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <div class="page-shell">
-    <header class="topbar">
-      <a class="wordmark" href="/">aol25<span>.com</span></a>
-      <span class="top-note">PERSONAL SITE / EST. 2026</span>
-    </header>
+  <div id="page">
+    <table class="masthead" width="100%" cellpadding="8" cellspacing="0" border="0">
+      <tr>
+        <td class="aol-cell" width="150" align="center" valign="middle">
+          <!-- AOL LOGO SLOT:
+               Put your logo at aol-logo.gif, then replace the placeholder
+               below with: <img src="aol-logo.gif" alt="AOL logo" width="120"> -->
+          <div class="logo-placeholder">AOL<br><small>LOGO SLOT</small></div>
+        </td>
+        <td align="center" valign="middle">
+          <h1><a href="index.html" class="plain-title">aol25.com</a></h1>
+          <p class="tagline">A PERSONAL HOMEPAGE ON THE WORLD WIDE WEB</p>
+          <p class="welcome">Welcome! You have reached my little corner of the Internet.</p>
+        </td>
+      </tr>
+    </table>
 
-    <main>
-      <section class="hero">
-        <p class="eyebrow">PHYSICS · RESEARCH · OTHER CURIOSITIES</p>
-        <h1>[Your Name]</h1>
-        <p class="subtitle">Theoretical physics researcher based in Japan.</p>
-        <p class="intro">
-          I work on particle physics, neutrino phenomenology, and the role of
-          symmetry in fundamental physics. This is my little corner of the internet.
-        </p>
-      </section>
+    <hr>
+    <p class="navigation" align="center">
+      <a href="#about">ABOUT</a> &nbsp;|&nbsp;
+      <a href="#research">RESEARCH</a> &nbsp;|&nbsp;
+      <a href="#cv">CURRICULUM VITAE</a> &nbsp;|&nbsp;
+      <a href="#links">LINKS</a> &nbsp;|&nbsp;
+      <a href="mailto:YOUR-EMAIL@example.com">E-MAIL</a>
+    </p>
+    <hr>
 
-      <section class="section">
-        <div class="section-heading">
-          <span class="section-number">01</span>
-          <h2>Research & work</h2>
-        </div>
-        <div class="link-grid">
-          <a class="link-card" href="https://github.com/fud3-butsuri" target="_blank" rel="noopener">
-            <span class="link-title">GitHub</span><span class="link-description">Code, projects, and research tools</span><span class="arrow">↗</span>
-          </a>
-          <a class="link-card" href="https://zenodo.org/" target="_blank" rel="noopener">
-            <span class="link-title">Zenodo</span><span class="link-description">Research outputs and datasets</span><span class="arrow">↗</span>
-          </a>
-          <a class="link-card" href="https://arxiv.org/" target="_blank" rel="noopener">
-            <span class="link-title">arXiv</span><span class="link-description">Preprints and papers</span><span class="arrow">↗</span>
-          </a>
-          <a class="link-card" href="#" target="_blank" rel="noopener">
-            <span class="link-title">Curriculum vitae</span><span class="link-description">Add a link to your CV PDF</span><span class="arrow">↗</span>
-          </a>
-        </div>
-      </section>
+    <div class="notice" align="center">
+      <b>*** UNDER CONSTRUCTION ***</b><br>
+      <small>This page is being updated. Please check back from time to time.</small>
+    </div>
 
-      <section class="section">
-        <div class="section-heading">
-          <span class="section-number">02</span>
-          <h2>Elsewhere</h2>
-        </div>
-        <div class="link-grid">
-          <a class="link-card" href="#" target="_blank" rel="noopener">
-            <span class="link-title">Instagram</span><span class="link-description">Photos and things outside physics</span><span class="arrow">↗</span>
-          </a>
-          <a class="link-card" href="mailto:YOUR-EMAIL@example.com">
-            <span class="link-title">Email</span><span class="link-description">Get in touch</span><span class="arrow">↗</span>
-          </a>
-        </div>
-      </section>
+    <h2 id="about">About Me</h2>
+    <table class="intro-table" width="100%" cellpadding="10" cellspacing="0" border="1">
+      <tr>
+        <td width="48%" align="center" valign="middle">
+          <!-- MAIN IMAGE SLOT:
+               Upload an image to main-photo.jpg, then replace the
+               placeholder div with: <img src="main-photo.jpg" alt="A picture of me" class="main-photo"> -->
+          <div class="photo-placeholder">
+            <b>YOUR IMAGE GOES HERE</b><br><br>
+            <small>Upload a picture as<br><code>main-photo.jpg</code></small>
+          </div>
+        </td>
+        <td valign="top">
+          <p>Hello, and thanks for visiting.</p>
+          <p>I am a doctoral researcher in theoretical particle physics based in Japan.</p>
+          <p>My interests include neutrino physics, particle phenomenology, and symmetry-based model building.</p>
+          <p>Feel free to explore the links below.</p>
+        </td>
+      </tr>
+    </table>
 
-      <section class="note">
-        <p class="eyebrow">A SMALL ORIGIN STORY</p>
-        <p class="note-title">The message was received.</p>
-        <p class="note-copy">
-          Some names are chosen. Others arrive fully formed, in the middle of a dream.
-        </p>
-      </section>
-    </main>
+    <h2 id="research">Research &amp; Academic Work</h2>
+    <ul>
+      <li><a href="https://github.com/fud3-butsuri" target="_blank" rel="noopener">GitHub - code and projects</a></li>
+      <li><a href="https://zenodo.org/" target="_blank" rel="noopener">Zenodo - research outputs</a> (replace with your profile URL)</li>
+      <li><a href="https://arxiv.org/" target="_blank" rel="noopener">arXiv - preprints and papers</a></li>
+    </ul>
 
-    <footer>
-      <span>© <span id="year">2026</span> [Your Name]</span>
-      <span class="footer-mark">aol25.com</span>
-    </footer>
+    <h2 id="cv">Curriculum Vitae / 履歴書</h2>
+    <p>Download my CV:</p>
+    <ul>
+      <li><a href="cv-en.pdf">Curriculum Vitae (English)</a></li>
+      <li><a href="cv-ja.pdf">履歴書 (日本語)</a></li>
+    </ul>
+    <p><small>PDF files will be added here.</small></p>
+
+    <h2 id="links">Other Places on the Web</h2>
+    <ul>
+      <li><a href="#" target="_blank" rel="noopener">Instagram</a> (replace this link with your profile)</li>
+      <li><a href="mailto:YOUR-EMAIL@example.com">Send me an e-mail</a> (replace the placeholder address)</li>
+    </ul>
+
+    <hr>
+    <div class="dream" align="center">
+      <p><b>THE MESSAGE WAS RECEIVED.</b></p>
+      <p>The address of this website came to me in a dream.</p>
+      <p><tt>aol25.com</tt></p>
+    </div>
+    <hr>
+
+    <p class="footer" align="center">
+      Best viewed at 800 x 600 resolution.<br>
+      Last updated: December 2026<br>
+      <a href="#top" onclick="window.scrollTo(0,0); return false;">Back to top</a>
+    </p>
   </div>
-  <script>
-    document.getElementById("year").textContent = new Date().getFullYear();
-  </script>
 </body>
 </html>
