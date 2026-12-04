@@ -197,7 +197,7 @@
         selected.slice(0, 3).forEach(file => topContainer.appendChild(makeButton(file)));
         selected.slice(3, 9).forEach(file => footerContainer.appendChild(makeButton(file)));
 
-        status.textContent = "A fresh selection from the 88x31 button collection; changes every 90 seconds.";
+        status.textContent = "";
       }
 
       async function startButtonRotation() {
