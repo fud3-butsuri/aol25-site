@@ -6,15 +6,45 @@
   <meta name="description" content="The personal homepage at aol25.com.">
   <title>aol25.com - Welcome!</title>
   <link rel="stylesheet" href="style.css">
+
+  <!-- Small, responsive layout rules for the 88x31 web buttons. -->
+  <style>
+    .button-row {
+      display: grid;
+      grid-template-columns: repeat(2, 88px);
+      justify-content: center;
+      align-items: center;
+      gap: 7px;
+      width: min(100%, 183px);
+      margin: 12px auto;
+    }
+    .button-row img {
+      display: block;
+      width: 88px;
+      height: 31px;
+      max-width: 100%;
+      object-fit: contain;
+      border: 0;
+    }
+    .button-credit {
+      text-align: center;
+      font-size:  x-small;
+      margin: 5px 0 12px;
+    }
+    @media (max-width: 205px) {
+      .button-row {
+        grid-template-columns: 88px;
+        width: 88px;
+      }
+    }
+  </style>
 </head>
+
 <body>
   <div id="page">
     <table class="masthead" width="100%" cellpadding="8" cellspacing="0" border="0">
       <tr>
         <td class="aol-cell" width="150" align="center" valign="middle">
-          <!-- AOL LOGO SLOT:
-               Put your logo at aol-logo.gif, then replace the placeholder
-               below with: <img src="aol-logo.gif" alt="AOL logo" width="120"> -->
           <img src="America_Online_logo.png" alt="AOL logo" width="120">
         </td>
         <td align="center" valign="middle">
@@ -26,6 +56,7 @@
     </table>
 
     <hr>
+
     <p class="navigation" align="center">
       <a href="#about">ABOUT</a> &nbsp;|&nbsp;
       <a href="#research">RESEARCH</a> &nbsp;|&nbsp;
@@ -33,7 +64,16 @@
       <a href="#links">LINKS</a> &nbsp;|&nbsp;
       <a href="mailto:YOUR-EMAIL@example.com">E-MAIL</a>
     </p>
+
     <hr>
+
+    <!-- TOP BUTTONS: two 88x31 buttons side-by-side on phones and desktops. -->
+    <div class="button-row top-buttons" aria-label="Web buttons">
+      <img src="buttons/aol_internet_explorer.gif" width="88" height="31"
+           alt="AOL Internet Explorer button">
+      <img src="buttons/aim-button-thumb.jpg" width="88" height="31"
+           alt="AIM button">
+    </div>
 
     <div class="notice" align="center">
       <b>*** UNDER CONSTRUCTION ***</b><br>
@@ -44,11 +84,7 @@
     <table class="intro-table" width="100%" cellpadding="10" cellspacing="0" border="1">
       <tr>
         <td width="48%" align="center" valign="middle">
-          <!-- MAIN IMAGE SLOT:
-               Upload an image to main-photo.jpg, then replace the
-               placeholder div with: <img src="main-photo.jpg" alt="A picture of me" class="main-photo"> -->
           <img src="blingee_1.gif" alt="A picture of me" class="main-photo">
-          </div>
         </td>
         <td valign="top">
           <p>遊びに来てくれてありがとう！</p>
@@ -76,17 +112,30 @@
 
     <h2 id="links">Other Places on the Web</h2>
     <ul>
-      <li><a href="https://www.instagram.com/mfodroci3" target="_blank" rel="noopener">Instagram</a> (replace this link with your profile)</li>
-      <li><a href="mailto:YOUR-EMAIL@example.com">Send me an e-mail</a> (replace the placeholder address)</li>
+      <li><a href="https://www.instagram.com/mfodroci3" target="_blank" rel="noopener">Instagram</a></li>
+      <li><a href="mailto:YOUR-EMAIL@example.com">Send me an e-mail</a></li>
     </ul>
 
     <hr>
+
     <div class="dream" align="center">
       <p><i>He would see faces in movies, on TV, in magazines, and in books</i></p>
       <p><i>He thought that some of these faces might be right for him</i></p>
       <p><tt>aol25.com</tt></p>
     </div>
+
     <hr>
+
+    <!-- FOOTER BUTTONS: four buttons in a 2x2 grid, narrow enough for phones. -->
+    <div class="button-row footer-buttons" aria-label="More classic web buttons">
+      <img src="buttons/acrobat.gif" width="88" height="31" alt="Adobe Acrobat button">
+      <img src="buttons/altavista.gif" width="88" height="31" alt="AltaVista button">
+      <img src="buttons/angelfire.gif" width="88" height="31" alt="Angelfire button">
+      <img src="buttons/any_browser.gif" width="88" height="31" alt="Any Browser button">
+    </div>
+    <p class="button-credit">
+      <small>88×31 buttons from <a href="https://anlucas.neocities.org/88x31Buttons" target="_blank" rel="noopener">A.N. Lucas's button collection</a>.</small>
+    </p>
 
     <p class="footer" align="center">
       Best viewed at 800 x 600 resolution.<br>
