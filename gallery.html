@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Photo galleries from aol25.com.">
+  <title>Photo Gallery | aol25.com</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .gallery-page-photo {
+      display: block;
+      max-width: min(100%, 720px);
+      max-height: 70vh;
+      margin: 12px auto;
+      border: 3px ridge #b4c9ef;
+    }
+    .gallery-page-photo[hidden] { display: none !important; }
+    .gallery-page-stage { text-align: center; }
+    .gallery-page-controls {
+      display: flex;
+      justify-content: space-between;
+      max-width: 420px;
+      margin: 18px auto;
+      font-weight: bold;
+    }
+    .gallery-home { text-align: center; margin: 22px 0 6px; }
+    #gallery-page-status { text-align: center; color: #fff4a8; }
+  </style>
+</head>
+<body>
+  <div id="page">
+    <h1><a href="index.html" class="plain-title">Photo Galleries</a></h1>
+    <p class="tagline" align="center">aol25.com</p>
+    <hr>
+
+    <h2 id="gallery-page-title">Instagram / インスタグラム</h2>
+    <div class="gallery-page-stage" aria-live="polite">
+      <img id="gallery-page-photo" class="gallery-page-photo" alt="" hidden>
+      <p id="gallery-page-status">Loading this library…</p>
+    </div>
+
+    <nav class="gallery-page-controls" id="gallery-page-controls" aria-label="Photo navigation" hidden>
+      <a id="previous-photo" href="#">← PREV</a>
+      <a id="next-photo" href="#">NEXT →</a>
+    </nav>
+    <p class="gallery-home"><a href="index.html#top">TOP</a></p>
+  </div>
+
+  <script>
+    (function () {
+      "use strict";
+      const labels = {
+        "library-1": "Instagram / インスタグラム",
+        "library-2": "Library 2",
+        "library-3": "Library 3"
+      };
+      const params = new URLSearchParams(window.location.search);
+      const library = params.get("library");
+      const allowedLibraries = ["library-1", "library-2", "library-3"];
+      const selectedLibrary = allowedLibraries.includes(library) ? library : "library-1";
+      const photo = document.getElementById("gallery-page-photo");
+      const status = document.getElementById("gallery-page-status");
+      const title = document.getElementById("gallery-page-title");
+      const controls = document.getElementById("gallery-page-controls");
+      const previous = document.getElementById("previous-photo");
+      const next = document.getElementById("next-photo");
+      const folder = "photos/" + selectedLibrary + "/";
+      let photos = [];
+      let currentIndex = 0;
+
+      title.textContent = labels[selectedLibrary];
+      document.title = labels[selectedLibrary] + " | aol25.com";
+
+      function photoUrl(path) {
+        return "/" + path.split("/").map(encodeURIComponent).join("/");
+      }
+
+      function updateArrowLinks() {
+        if (photos.length < 2) {
+          controls.hidden = true;
+          return;
+        }
+        controls.hidden = false;
+        const previousIndex = (currentIndex + photos.length - 1) % photos.length;
+        const nextIndex = (currentIndex + 1) % photos.length;
+        previous.href = "?library=" + encodeURIComponent(selectedLibrary) +
+          "&photo=" + encodeURIComponent(photos[previousIndex].path);
+        next.href = "?library=" + encodeURIComponent(selectedLibrary) +
+          "&photo=" + encodeURIComponent(photos[nextIndex].path);
+      }
+
+      function showPhoto(index, updateAddress) {
+        currentIndex = (index + photos.length) % photos.length;
+        const current = photos[currentIndex];
+        photo.src = photoUrl(current.path);
+        photo.alt = current.name;
+        photo.title = current.name;
+        photo.hidden = false;
+        status.textContent = currentIndex + 1 + " / " + photos.length;
+        updateArrowLinks();
+
+        if (updateAddress) {
+          const url = new URL(window.location.href);
+          url.searchParams.set("library", selectedLibrary);
+          url.searchParams.set("photo", current.path);
+          window.history.replaceState(null, "", url);
+        }
+      }
+
+      previous.addEventListener("click", event => {
+        event.preventDefault();
+        showPhoto(currentIndex - 1, true);
+      });
+      next.addEventListener("click", event => {
+        event.preventDefault();
+        showPhoto(currentIndex + 1, true);
+      });
+
+      async function loadPhotos() {
+        try {
+          const response = await fetch(
+            "https://api.github.com/repos/fud3-butsuri/aol25-site/git/trees/main?recursive=1",
+            { headers: { Accept: "application/vnd.github+json" }, cache: "no-store" }
+          );
+          if (!response.ok) throw new Error("GitHub API returned HTTP " + response.status);
+          const data = await response.json();
+          if (!Array.isArray(data.tree)) throw new Error("GitHub did not return the repository file tree.");
+
+          const extensions = [".avif", ".gif", ".jpg", ".jpeg", ".png", ".webp"];
+          photos = data.tree
+            .filter(entry => entry.type === "blob" && entry.path.toLowerCase().startsWith(folder))
+            .filter(entry => extensions.some(ext => entry.path.toLowerCase().endsWith(ext)))
+            .map(entry => {
+              const filename = entry.path.split("/").pop();
+              const name = filename.slice(0, filename.lastIndexOf(".")).replaceAll("_", " ").replaceAll("-", " ");
+              return { path: entry.path, name: name };
+            })
+            .sort((a, b) => a.path.localeCompare(b.path));
+
+          if (photos.length === 0) {
+            photo.hidden = true;
+            controls.hidden = true;
+            status.textContent = "No photos in this library yet.";
+            return;
+          }
+
+          const requestedPhoto = params.get("photo");
+          const requestedIndex = photos.findIndex(item => item.path === requestedPhoto);
+          currentIndex = requestedIndex >= 0 ? requestedIndex : Math.floor(Math.random() * photos.length);
+          showPhoto(currentIndex, false);
+        } catch (error) {
+          console.error("Could not load this photo library:", error);
+          photo.hidden = true;
+          controls.hidden = true;
+          status.textContent = "Could not load this library right now.";
+        }
+      }
+
+      loadPhotos();
+    }());
+  </script>
+</body>
+</html>
