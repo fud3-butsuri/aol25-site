@@ -63,12 +63,13 @@
       text-align: center;
     }
     #photo-gallery[hidden],
-    .gallery-photo[hidden] {
+    .gallery-photo[hidden],
+    .gallery-photo-link[hidden] {
       display: none !important;
     }
   </style>
 </head>
-<body>
+<body id="top">
   <div id="page">
     <table class="masthead" width="100%" cellpadding="8" cellspacing="0" border="0">
       <tr>
@@ -124,13 +125,15 @@
     <h2 id="photos">Photo Galleries</h2>
     <section id="photo-gallery" aria-label="Photo galleries">
       <div class="gallery-display" aria-live="polite">
-        <img id="gallery-photo" class="gallery-photo" alt="" hidden>
+        <a id="gallery-photo-link" class="gallery-photo-link" href="#" aria-label="Open this photo in its library" hidden>
+          <img id="gallery-photo" class="gallery-photo" alt="" hidden>
+        </a>
         <p id="gallery-message">Loading photo libraries…</p>
       </div>
       <ul id="gallery-links">
-        <li><a href="#photos" data-photo-library="library-1">Library 1</a></li>
-        <li><a href="#photos" data-photo-library="library-2">Library 2</a></li>
-        <li><a href="#photos" data-photo-library="library-3">Library 3</a></li>
+        <li><a href="gallery.html?library=library-1">Instagram / インスタグラム</a></li>
+        <li><a href="gallery.html?library=library-2">Library 2</a></li>
+        <li><a href="gallery.html?library=library-3">Library 3</a></li>
       </ul>
     </section>
 
@@ -323,14 +326,8 @@
       }
 
       const photo = document.getElementById("gallery-photo");
+      const photoLink = document.getElementById("gallery-photo-link");
       const message = document.getElementById("gallery-message");
-      const links = Array.from(section.querySelectorAll("[data-photo-library]"));
-      const libraries = {
-        "library-1": [],
-        "library-2": [],
-        "library-3": []
-      };
-      let selectedLibrary = "all";
       let allPhotos = [];
 
       function chooseRandom(items) {
@@ -342,36 +339,26 @@
       }
 
       function showRandomPhoto() {
-        const candidates = selectedLibrary === "all"
-          ? allPhotos
-          : libraries[selectedLibrary];
-
-        if (!candidates || candidates.length === 0) {
-          photo.hidden = true;
-          message.textContent = selectedLibrary === "all"
-            ? "No photos yet. Add images to photos/library-1, photos/library-2, or photos/library-3."
-            : "This library is empty for now. Add images to photos/" + selectedLibrary + ".";
+        if (allPhotos.length === 0) {
+          photoLink.hidden = true;
+          message.textContent = "No photos yet. Add images to photos/library-1, photos/library-2, or photos/library-3.";
           return;
         }
 
-        const selected = chooseRandom(candidates);
+        const candidates = allPhotos.length > 1 && photo.dataset.path
+          ? allPhotos.filter(item => item.path !== photo.dataset.path)
+          : allPhotos;
+        const selected = candidates[Math.floor(Math.random() * candidates.length)];
         photo.dataset.path = selected.path;
         photo.alt = selected.name;
         photo.title = selected.name;
         photo.src = "/" + selected.path.split("/").map(encodeURIComponent).join("/");
+        photoLink.href = "gallery.html?library=" + encodeURIComponent(selected.library) +
+          "&photo=" + encodeURIComponent(selected.path);
+        photoLink.hidden = false;
         photo.hidden = false;
         message.textContent = "";
       }
-
-      links.forEach(link => {
-        link.addEventListener("click", event => {
-          event.preventDefault();
-          selectedLibrary = link.dataset.photoLibrary;
-          links.forEach(item => item.removeAttribute("aria-current"));
-          link.setAttribute("aria-current", "true");
-          showRandomPhoto();
-        });
-      });
 
       async function loadPhotos() {
         try {
@@ -391,16 +378,14 @@
             if (!library) return;
             const filename = entry.path.split("/").pop();
             const name = filename.slice(0, filename.lastIndexOf(".")).replaceAll("_", " ").replaceAll("-", " ");
-            const item = { path: entry.path, name: name };
-            libraries[library].push(item);
-            allPhotos.push(item);
+            allPhotos.push({ path: entry.path, name: name, library: library });
           });
 
           showRandomPhoto();
           window.setInterval(showRandomPhoto, PHOTO_ROTATE_EVERY_MS);
         } catch (error) {
           console.error("Could not load photo libraries:", error);
-          photo.hidden = true;
+          photoLink.hidden = true;
           message.textContent = "Could not load the photo libraries right now.";
         }
       }
