@@ -316,6 +316,7 @@
       const PHOTO_GALLERY_ENABLED = true;
       // Change this value to adjust automatic photo changes.
       const PHOTO_ROTATE_EVERY_MS = 60 * 60 * 1000; // One hour
+      const libraries = ["library-1", "library-2", "library-3"];
       const section = document.getElementById("photo-gallery");
       const navItem = document.getElementById("photo-gallery-nav");
       if (!section) return;
@@ -328,36 +329,57 @@
       const photo = document.getElementById("gallery-photo");
       const photoLink = document.getElementById("gallery-photo-link");
       const message = document.getElementById("gallery-message");
+      const chunkCache = new Map();
       let allPhotos = [];
 
-      function chooseRandom(items) {
-        if (items.length > 1 && photo.dataset.path) {
-          const fresh = items.filter(item => item.path !== photo.dataset.path);
-          if (fresh.length) items = fresh;
-        }
-        return items[Math.floor(Math.random() * items.length)];
+      function photoKey(item) {
+        return item.id || item.path;
       }
 
-      function showRandomPhoto() {
+      async function getPhotoSource(item) {
+        if (!item.chunk) {
+          return "/" + item.path.split("/").map(encodeURIComponent).join("/");
+        }
+        if (!chunkCache.has(item.chunk)) {
+          const response = await fetch("photos/" + item.library + "/" + item.chunk, { cache: "force-cache" });
+          if (!response.ok) throw new Error("Could not load " + item.chunk);
+          chunkCache.set(item.chunk, await response.json());
+        }
+        const chunk = chunkCache.get(item.chunk);
+        const image = chunk.photos[item.index];
+        if (!image || !image.data) throw new Error("Photo data is missing from " + item.chunk);
+        return "data:image/webp;base64," + image.data;
+      }
+
+      async function showRandomPhoto() {
         if (allPhotos.length === 0) {
           photoLink.hidden = true;
           message.textContent = "No photos yet. Add images to photos/library-1, photos/library-2, or photos/library-3.";
           return;
         }
 
-        const candidates = allPhotos.length > 1 && photo.dataset.path
-          ? allPhotos.filter(item => item.path !== photo.dataset.path)
+        const candidates = allPhotos.length > 1 && photo.dataset.photoKey
+          ? allPhotos.filter(item => photoKey(item) !== photo.dataset.photoKey)
           : allPhotos;
         const selected = candidates[Math.floor(Math.random() * candidates.length)];
-        photo.dataset.path = selected.path;
-        photo.alt = selected.name;
-        photo.title = selected.name;
-        photo.src = "/" + selected.path.split("/").map(encodeURIComponent).join("/");
-        photoLink.href = "gallery.html?library=" + encodeURIComponent(selected.library) +
-          "&photo=" + encodeURIComponent(selected.path);
-        photoLink.hidden = false;
-        photo.hidden = false;
-        message.textContent = "";
+        photoLink.hidden = true;
+        photo.hidden = true;
+        message.textContent = "Loading photo…";
+
+        try {
+          photo.src = await getPhotoSource(selected);
+          photo.dataset.photoKey = photoKey(selected);
+          photo.alt = selected.name;
+          photo.title = selected.name;
+          photoLink.href = "gallery.html?library=" + encodeURIComponent(selected.library) +
+            "&photo=" + encodeURIComponent(photoKey(selected));
+          photo.hidden = false;
+          photoLink.hidden = false;
+          message.textContent = "";
+        } catch (error) {
+          console.error("Could not load a gallery photo:", error);
+          message.textContent = "Could not load this photo right now.";
+        }
       }
 
       async function loadPhotos() {
@@ -374,12 +396,31 @@
           data.tree.forEach(entry => {
             const path = entry.path.toLowerCase();
             if (entry.type !== "blob" || !imageExtensions.some(ext => path.endsWith(ext))) return;
-            const library = ["library-1", "library-2", "library-3"].find(name => path.startsWith("photos/" + name + "/"));
+            const library = libraries.find(name => path.startsWith("photos/" + name + "/"));
             if (!library) return;
             const filename = entry.path.split("/").pop();
             const name = filename.slice(0, filename.lastIndexOf(".")).replaceAll("_", " ").replaceAll("-", " ");
             allPhotos.push({ path: entry.path, name: name, library: library });
           });
+
+          const manifests = await Promise.all(libraries.map(async library => {
+            try {
+              const response = await fetch("photos/" + library + "/manifest.json", { cache: "no-store" });
+              if (!response.ok) return [];
+              const manifest = await response.json();
+              return (manifest.photos || []).map(item => ({
+                id: item.id,
+                name: item.name,
+                chunk: item.chunk,
+                index: item.index,
+                library: library
+              }));
+            } catch (error) {
+              console.error("Could not load photo manifest for " + library + ":", error);
+              return [];
+            }
+          }));
+          allPhotos.push(...manifests.flat());
 
           showRandomPhoto();
           window.setInterval(showRandomPhoto, PHOTO_ROTATE_EVERY_MS);
