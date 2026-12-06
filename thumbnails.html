@@ -22,20 +22,20 @@
     <p class="tagline" align="center">aol25.com</p>
     <hr>
     <nav class="library-nav" aria-label="Photo libraries / 写真ライブラリ">
-      <a href="thumbnails.html?library=library-1">Instagram /<br>インスタグラム</a> |
-      <a href="thumbnails.html?library=library-2">Library 2 /<br>ライブラリ2</a> |
-      <a href="thumbnails.html?library=library-3">Library 3 /<br>ライブラリ3</a> |
+      <a href="thumbnails.html?library=library-1">Instagram / インスタグラム</a> |
+      <a href="thumbnails.html?library=library-2">Library 2 / ライブラリ2</a> |
+      <a href="thumbnails.html?library=library-3">Library 3 / ライブラリ3</a> |
       <a href="index.html#top">TOP</a>
     </nav>
     <div class="button-row top-buttons" id="page-top-buttons" aria-label="Vintage web buttons / ヴィンテージボタン"></div>
-    <h2 id="library-title">Photo thumbnails /<br>写真サムネイル</h2>
-    <p id="thumb-status" class="thumb-status">Loading photos… /<br>写真を読み込み中…</p>
+    <h2 id="library-title">Photo thumbnails<br>写真サムネイル</h2>
+    <p id="thumb-status" class="thumb-status">Loading photos…<br>写真を読み込み中…</p>
     <div id="thumb-grid" class="thumb-grid"></div>
     <p class="gallery-home"><a href="index.html#top">TOP</a></p>
     <div class="button-row footer-buttons" id="page-bottom-buttons" aria-label="Vintage web buttons / ヴィンテージボタン"></div>
-    <p class="footer" align="center">Best viewed at 800 x 600 /<br>推奨表示サイズ 800×600<br><span class="footer-kaomoji">(⸝⸝&gt; ᴗ•⸝⸝)✧</span><br>
-      <small>Third-party images and trademarks belong to their owners and are used here for non-commercial purposes. /<br>第三者の画像および商標は各権利者に帰属し、非営利目的で使用しています。</small><br>
-      Last pushed /<br>最終プッシュ日時: <time id="last-pushed-time">Loading… /<br>読み込み中…</time><br>
+    <p class="footer" align="center">Best viewed at 800 x 600<br>推奨表示サイズ 800×600<br><span class="footer-kaomoji">(⸝⸝&gt; ᴗ•⸝⸝)✧</span><br>
+      <small>Third-party images and trademarks belong to their owners and are used here for non-commercial purposes.<br>第三者の画像および商標は各権利者に帰属し、非営利目的で使用しています。</small><br>
+      Last pushed<br>最終プッシュ日時: <time id="last-pushed-time">Loading…</time><br>
       <a href="index.html#top">TOP</a>
     </p>
   </div>
@@ -74,7 +74,7 @@
 
         output.dateTime = pushedAt.toISOString();
         output.textContent = parts.year + "-" + parts.month + "-" + parts.day + " " +
-          parts.hour + ":" + parts.minute + ":" + parts.second + " JST (Asia/Tokyo)";
+          parts.hour + ":" + parts.minute + ":" + parts.second + " JST";
       } catch (error) {
         console.error("Could not load the latest GitHub push time:", error);
         output.textContent = "Unavailable";
@@ -86,12 +86,12 @@
 </script>
   <script>
   (async function(){
-    const labels={"library-1":"Instagram /<br>インスタグラム","library-2":"Library 2 /<br>ライブラリ2","library-3":"Library 3 /<br>ライブラリ3"};
+    const labels={"library-1":"Instagram / インスタグラム","library-2":"Library 2 / ライブラリ2","library-3":"Library 3 / ライブラリ3"};
     const lib=new URLSearchParams(location.search).get("library")||"library-1";
     const title=document.getElementById("library-title"),status=document.getElementById("thumb-status"),grid=document.getElementById("thumb-grid");
-    if(!labels[lib]){status.textContent="Unknown library /<br>不明なライブラリ";return;}
-    title.textContent=labels[lib]+" — Thumbnail Gallery /<br>サムネイル一覧";
-    document.title=labels[lib]+" — Photo Gallery / 写真ギャラリー | aol25.com";
+    if(!labels[lib]){status.innerHTML="Unknown library<br>不明なライブラリ";return;}
+    title.textContent=labels[lib]+" — Thumbnail Gallery — サムネイル一覧";
+    document.title=labels[lib]+" — Photo Gallery | aol25.com";
     try{
       const r=await fetch("https://api.github.com/repos/fud3-butsuri/aol25-site/git/trees/main?recursive=1",{headers:{Accept:"application/vnd.github+json"},cache:"no-store"});
       if(!r.ok)throw new Error("GitHub API "+r.status);
@@ -99,7 +99,7 @@
       let photos=data.tree.filter(e=>e.type==="blob"&&e.path.toLowerCase().startsWith(folder)&&ext.some(x=>e.path.toLowerCase().endsWith(x))).map(e=>({path:e.path,name:e.path.split("/").pop(),library:lib}));
       try{const mr=await fetch(folder+"manifest.json",{cache:"no-store"});if(mr.ok){const m=await mr.json();photos.push(...(m.photos||[]).map(x=>({...x,library:lib})));}}catch(e){console.error(e);}
       photos.sort((a,b)=>(a.name||a.path).localeCompare(b.name||b.path));
-      if(!photos.length){status.textContent="No photos yet. /<br>写真はまだありません。";return;}
+      if(!photos.length){status.innerHTML="No photos yet.<br>写真はまだありません。";return;}
       const cache=new Map();
       for(const item of photos){
         const key=item.id||item.path;

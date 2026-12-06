@@ -36,14 +36,14 @@
     #gallery-page-status { text-align: center; color: #fff4a8; }
   </style>
 </head>
-<body>
+<body id="top">
   <div id="page">
-    <h1><a href="index.html" class="plain-title">Photo Galleries /<br>写真ギャラリー</a></h1>
+    <h1><a href="index.html" class="plain-title">Photo Galleries<br>写真ギャラリー</a></h1>
     <p class="tagline" align="center">aol25.com</p>
     <hr>
 
-    <h2 id="gallery-page-title">Instagram /<br>インスタグラム</h2>
-    <p class="gallery-home"><a href="thumbnails.html" id="thumbnail-gallery-link">Thumbnail Gallery /<br>サムネイル一覧</a></p>
+    <h2 id="gallery-page-title">Instagram / インスタグラム</h2>
+    <p class="gallery-home"><a href="thumbnails.html" id="thumbnail-gallery-link">Thumbnail Gallery<br>サムネイル一覧</a></p>
     <div class="gallery-page-stage" aria-live="polite">
       <img id="gallery-page-photo" class="gallery-page-photo" alt="" hidden>
       <p id="gallery-page-status">Loading this library…</p>
@@ -55,7 +55,7 @@
     </nav>
     <p class="gallery-home"><a href="index.html#top">TOP</a></p>
     <div class="button-row footer-buttons" id="page-bottom-buttons" aria-label="Vintage buttons /<br>ヴィンテージボタン"></div>
-    <p class="footer" align="center">Best viewed at 800 x 600 /<br>推奨表示サイズ 800×600<br><span class="footer-kaomoji">(⸝⸝&gt; ᴗ•⸝⸝)✧</span><br><small>Third-party images and trademarks belong to their owners and are used here for non-commercial purposes. /<br>第三者の画像および商標は各権利者に帰属し、非営利目的で使用しています。</small><br>Last pushed /<br>最終プッシュ日時: <time id="last-pushed-time">Loading… /<br>読み込み中…</time><br><a href="index.html#top">TOP</a></p>
+    <p class="footer" align="center">Best viewed at 800 x 600<br>推奨表示サイズ 800×600<br><span class="footer-kaomoji">(⸝⸝&gt; ᴗ•⸝⸝)✧</span><br><small>Third-party images and trademarks belong to their owners and are used here for non-commercial purposes.<br>第三者の画像および商標は各権利者に帰属し、非営利目的で使用しています。</small><br>Last pushed<br>最終プッシュ日時: <time id="last-pushed-time">Loading…</time><br><a href="#top">Top of Gallery</a></p>
   </div>
 
     <script>
@@ -93,7 +93,7 @@
 
         output.dateTime = pushedAt.toISOString();
         output.textContent = parts.year + "-" + parts.month + "-" + parts.day + " " +
-          parts.hour + ":" + parts.minute + ":" + parts.second + " JST (Asia/Tokyo)";
+          parts.hour + ":" + parts.minute + ":" + parts.second + " JST";
       } catch (error) {
         console.error("Could not load the latest GitHub push time:", error);
         output.textContent = "Unavailable";
@@ -113,7 +113,7 @@
           img.src="buttons/"+file; img.alt=label+" web button / "+label+" ウェブボタン"; img.title=img.alt; img.width=88; img.height=31; img.loading="lazy"; container.appendChild(img);
         }
         if(top) files.slice(0,3).forEach(f=>add(top,f));
-        if(bottom) files.slice(3,5).forEach(f=>add(bottom,f));
+        if(bottom) files.slice(3,6).forEach(f=>add(bottom,f));
       } catch(e){console.error("Button row:",e);}
     }());
   </script>
@@ -121,9 +121,9 @@
     (function () {
       "use strict";
       const labels = {
-        "library-1": "Instagram /<br>インスタグラム",
-        "library-2": "Library 2 /<br>ライブラリ2",
-        "library-3": "Library 3 /<br>ライブラリ3"
+        "library-1": "Instagram / インスタグラム",
+        "library-2": "Library 2 / ライブラリ2",
+        "library-3": "Library 3 / ライブラリ3"
       };
       const libraries = ["library-1", "library-2", "library-3"];
       const params = new URLSearchParams(window.location.search);
@@ -139,7 +139,7 @@
       let photos = [];
       let currentIndex = 0;
 
-      title.innerHTML = labels[selectedLibrary].replace(' / ', ' /<br>');
+      title.textContent = labels[selectedLibrary];
       document.getElementById("thumbnail-gallery-link").href = "thumbnails.html?library=" + encodeURIComponent(selectedLibrary);
       document.title = labels[selectedLibrary] + " | aol25.com";
 
