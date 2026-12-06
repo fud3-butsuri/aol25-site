@@ -136,7 +136,7 @@
 
     <p class="footer" align="center">
       Best viewed at 800 x 600 resolution.<br>
-      Last updated: December 2026<br>
+      Last pushed: <time id="last-pushed-time">Loading…</time><br>
       <a href="#top" onclick="window.scrollTo(0,0); return false;">Back to top</a>
     </p>
   </div>
@@ -223,6 +223,48 @@
       }
 
       startButtonRotation();
+    }());
+  </script>
+  <script>
+    (async function () {
+      "use strict";
+      const output = document.getElementById("last-pushed-time");
+      if (!output) return;
+
+      try {
+        const response = await fetch("https://api.github.com/repos/fud3-butsuri/aol25-site", {
+          headers: { Accept: "application/vnd.github+json" },
+          cache: "no-store"
+        });
+        if (!response.ok) throw new Error("GitHub API returned HTTP " + response.status);
+
+        const repository = await response.json();
+        const pushedAt = new Date(repository.pushed_at);
+        if (!repository.pushed_at || Number.isNaN(pushedAt.getTime())) {
+          throw new Error("GitHub did not return a valid pushed_at timestamp");
+        }
+
+        const parts = new Intl.DateTimeFormat("en-GB", {
+          timeZone: "Asia/Tokyo",
+          year: "numeric",
+          month: "2-digit",
+          day: "2-digit",
+          hour: "2-digit",
+          minute: "2-digit",
+          second: "2-digit",
+          hourCycle: "h23"
+        }).formatToParts(pushedAt).reduce((values, part) => {
+          values[part.type] = part.value;
+          return values;
+        }, {});
+
+        output.dateTime = pushedAt.toISOString();
+        output.textContent = parts.year + "-" + parts.month + "-" + parts.day + " " +
+          parts.hour + ":" + parts.minute + ":" + parts.second + " JST (Asia/Tokyo)";
+      } catch (error) {
+        console.error("Could not load the latest GitHub push time:", error);
+        output.textContent = "Unavailable";
+      }
     }());
   </script>
 </body>
