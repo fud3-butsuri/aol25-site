@@ -62,6 +62,10 @@
       color: #fff4a8;
       text-align: center;
     }
+    #photo-gallery[hidden],
+    .gallery-photo[hidden] {
+      display: none !important;
+    }
   </style>
 </head>
 <body>
@@ -83,7 +87,7 @@
 
     <p class="navigation" align="center">
       <a href="#about">ABOUT</a> &nbsp;|&nbsp;
-      <a href="#photos">PHOTOS</a> &nbsp;|&nbsp;
+      <span id="photo-gallery-nav"><a href="#photos">PHOTOS</a> &nbsp;|&nbsp;</span>
       <a href="#research">RESEARCH</a> &nbsp;|&nbsp;
       <a href="#cv">CURRICULUM VITAE</a> &nbsp;|&nbsp;
       <a href="#links">LINKS</a> &nbsp;|&nbsp;
@@ -310,9 +314,11 @@
       // Change this value to adjust automatic photo changes.
       const PHOTO_ROTATE_EVERY_MS = 60 * 60 * 1000; // One hour
       const section = document.getElementById("photo-gallery");
+      const navItem = document.getElementById("photo-gallery-nav");
       if (!section) return;
       if (!PHOTO_GALLERY_ENABLED) {
         section.hidden = true;
+        if (navItem) navItem.hidden = true;
         return;
       }
 
