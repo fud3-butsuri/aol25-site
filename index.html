@@ -87,12 +87,12 @@
     <hr>
 
     <p class="navigation" align="center">
-      <a href="#about">ABOUT</a> &nbsp;|&nbsp;
-      <span id="photo-gallery-nav"><a href="#photos">PHOTOS</a> &nbsp;|&nbsp;</span>
-      <a href="#research">RESEARCH</a> &nbsp;|&nbsp;
-      <a href="#cv">CURRICULUM VITAE</a> &nbsp;|&nbsp;
-      <a href="#links">LINKS</a> &nbsp;|&nbsp;
-      <a href="mailto:YOUR-EMAIL@example.com">E-MAIL</a>
+      <a href="#about">ABOUT / 私について</a> &nbsp;|&nbsp;
+      <span id="photo-gallery-nav"><a href="#photos">PHOTOS / 写真</a> &nbsp;|&nbsp;</span>
+      <a href="#research">RESEARCH / 研究</a> &nbsp;|&nbsp;
+      <a href="#cv">CURRICULUM VITAE / 履歴書</a> &nbsp;|&nbsp;
+      <a href="#links">LINKS / リンク</a> &nbsp;|&nbsp;
+      <a href="mailto:YOUR-EMAIL@example.com">E-MAIL / メール</a>
     </p>
 
     <hr>
@@ -101,11 +101,11 @@
     <div class="button-row top-buttons" id="top-buttons" aria-label="Random vintage web buttons"></div>
 
     <div class="notice" align="center">
-      <b>*** WELCOME ***</b><br>
-      <small>You have found my small personal website. Enjoy!</small>
+      <b>*** WELCOME / ようこそ ***</b><br>
+      <small>You have found my small personal website. Enjoy! / 小さな個人サイトへようこそ。ごゆっくりどうぞ。</small>
     </div>
 
-    <h2 id="about">About Me</h2>
+    <h2 id="about">About Me / 私について</h2>
     <table class="intro-table" width="100%" cellpadding="10" cellspacing="0" border="1">
       <tr>
         <td width="48%" align="center" valign="middle">
@@ -122,22 +122,29 @@
       </tr>
     </table>
 
-    <h2 id="photos">Photo Galleries</h2>
+    <h2 id="photos">Photo Galleries / 写真ギャラリー</h2>
     <section id="photo-gallery" aria-label="Photo galleries">
+      <h3>Featured Photo / 注目の写真</h3>
       <div class="gallery-display" aria-live="polite">
-        <a id="gallery-photo-link" class="gallery-photo-link" href="#" aria-label="Open this photo in its library" hidden>
+        <a id="featured-photo-link" class="gallery-photo-link" href="#" aria-label="Open featured photo / 注目の写真を見る" hidden>
+          <img id="featured-photo" class="gallery-photo" alt="" hidden>
+        </a>
+      </div>
+      <h3>Random Photo / ランダム写真</h3>
+      <div class="gallery-display" aria-live="polite">
+        <a id="gallery-photo-link" class="gallery-photo-link" href="#" aria-label="Open this photo in its library / この写真をライブラリで見る" hidden>
           <img id="gallery-photo" class="gallery-photo" alt="" hidden>
         </a>
-        <p id="gallery-message">Loading photo libraries…</p>
+        <p id="gallery-message">Loading photo libraries… / 写真を読み込み中…</p>
       </div>
       <ul id="gallery-links">
-        <li><a href="gallery.html?library=library-1">Instagram / インスタグラム</a></li>
-        <li><a href="gallery.html?library=library-2">Library 2</a></li>
-        <li><a href="gallery.html?library=library-3">Library 3</a></li>
+        <li><a href="thumbnails.html?library=library-1">Instagram / インスタグラム</a></li>
+        <li><a href="thumbnails.html?library=library-2">Library 2 / ライブラリ2</a></li>
+        <li><a href="thumbnails.html?library=library-3">Library 3 / ライブラリ3</a></li>
       </ul>
     </section>
 
-    <h2 id="research">Research &amp; Academic Work</h2>
+    <h2 id="research">Research &amp; Academic Work / 研究・学術活動</h2>
     <ul>
       <li><a href="https://arxiv.org/search/hep-ph?searchtype=author&query=Fodroci,+M" target="_blank" rel="noopener">arXiv</a></li>
       <li><a href="https://orcid.org/0009-0003-5296-8160" target="_blank" rel="noopener">ORCID</a></li>
@@ -148,16 +155,16 @@
 
     <h2 id="cv">Curriculum Vitae / 履歴書</h2>
         <ul>
-      <li><a href="UPDATED FODROCI Resume 12_4_26.docx.pdf">Curriculum Vitae (English)</a></li>
-      <li><a href="cv-ja.pdf">履歴書 (日本語)</a></li>
+      <li><a href="UPDATED FODROCI Resume 12_4_26.docx.pdf">Curriculum Vitae (English) / 英文履歴書</a></li>
+      <li><a href="cv-ja.pdf">Japanese CV / 履歴書</a></li>
     </ul>
     
 
-    <h2 id="links">Other Places on the Web</h2>
+    <h2 id="links">Other Places on the Web / ウェブ上のリンク</h2>
     <ul>
-      <li><a href="https://www.instagram.com/mfodroci3" target="_blank" rel="noopener">Instagram</a></li>
-      <li><a href="https://x.com/mfodroci" target="_blank" rel="noopener">Twitter</a></li>
-      <li><a href="mailto:mfodroci@gmail.com">Send me an e-mail</a></li>
+      <li><a href="https://www.instagram.com/mfodroci3" target="_blank" rel="noopener">Instagram / インスタグラム</a></li>
+      <li><a href="https://x.com/mfodroci" target="_blank" rel="noopener">X (formerly Twitter) / X（旧Twitter）</a></li>
+      <li><a href="mailto:mfodroci@gmail.com">Send me an e-mail / メールを送る</a></li>
     </ul>
 
     <hr>
@@ -176,9 +183,9 @@
 
     <p class="footer" align="center">
       Best viewed at 800 x 600 resolution (⸝⸝> ᴗ•⸝⸝)✧<br>
-      <small>Third-party images and trademarks belong to their owners and are used here for non-commercial purposes.</small><br>
-      Last pushed: <time id="last-pushed-time">Loading…</time><br>
-      <a href="#top" onclick="window.scrollTo(0,0); return false;">Back to top</a>
+      <small>Third-party images and trademarks belong to their owners and are used here for non-commercial purposes. / 第三者の画像および商標は各権利者に帰属し、非営利目的で使用しています。</small><br>
+      Last pushed / 最終プッシュ日時: <time id="last-pushed-time">Loading… / 読み込み中…</time><br>
+      <a href="#top" onclick="window.scrollTo(0,0); return false;">Back to top / トップへ戻る</a>
     </p>
   </div>
 
@@ -218,7 +225,7 @@
         const img = document.createElement("img");
         const cleanName = file.split("/").pop().replace(/\.[^.]+$/, "").replace(/[_-]+/g, " ");
         img.src = "buttons/" + file;
-        img.alt = cleanName + " 88x31 web button";
+        img.alt = cleanName + " 88x31 web button / 88×31ウェブボタン";
         img.title = cleanName;
         img.width = 88;
         img.height = 31;
@@ -351,6 +358,20 @@
         return "data:image/webp;base64," + image.data;
       }
 
+      async function showFeaturedPhoto() {
+        const featured = allPhotos.find(item => item.id === "instagram-17956716930343309");
+        const link = document.getElementById("featured-photo-link");
+        const image = document.getElementById("featured-photo");
+        if (!featured || !link || !image) return;
+        image.src = await getPhotoSource(featured);
+        image.alt = "Golden Pavilion / 金閣寺";
+        image.title = image.alt;
+        link.href = "gallery.html?library=" + encodeURIComponent(featured.library) +
+          "&photo=" + encodeURIComponent(photoKey(featured));
+        link.hidden = false;
+        image.hidden = false;
+      }
+
       async function showRandomPhoto() {
         if (allPhotos.length === 0) {
           photoLink.hidden = true;
@@ -422,6 +443,7 @@
           }));
           allPhotos.push(...manifests.flat());
 
+          await showFeaturedPhoto();
           showRandomPhoto();
           window.setInterval(showRandomPhoto, PHOTO_ROTATE_EVERY_MS);
         } catch (error) {
