@@ -15,6 +15,15 @@
       border: 3px ridge #b4c9ef;
     }
     .gallery-page-photo[hidden] { display: none !important; }
+    .gallery-page-controls[hidden] { display: none !important; }
+    .gallery-home a {
+      display: inline-block;
+      padding: 4px 14px;
+      border: 2px outset #a9c5ec;
+      color: #78d8ff;
+      background: rgba(0, 16, 66, .55);
+      text-decoration: none;
+    }
     .gallery-page-stage { text-align: center; }
     .gallery-page-controls {
       display: flex;
@@ -54,25 +63,40 @@
         "library-2": "Library 2",
         "library-3": "Library 3"
       };
+      const libraries = ["library-1", "library-2", "library-3"];
       const params = new URLSearchParams(window.location.search);
-      const library = params.get("library");
-      const allowedLibraries = ["library-1", "library-2", "library-3"];
-      const selectedLibrary = allowedLibraries.includes(library) ? library : "library-1";
+      const requestedLibrary = params.get("library");
+      const selectedLibrary = libraries.includes(requestedLibrary) ? requestedLibrary : "library-1";
       const photo = document.getElementById("gallery-page-photo");
       const status = document.getElementById("gallery-page-status");
       const title = document.getElementById("gallery-page-title");
       const controls = document.getElementById("gallery-page-controls");
       const previous = document.getElementById("previous-photo");
       const next = document.getElementById("next-photo");
-      const folder = "photos/" + selectedLibrary + "/";
+      const chunkCache = new Map();
       let photos = [];
       let currentIndex = 0;
 
       title.textContent = labels[selectedLibrary];
       document.title = labels[selectedLibrary] + " | aol25.com";
 
-      function photoUrl(path) {
-        return "/" + path.split("/").map(encodeURIComponent).join("/");
+      function photoKey(item) {
+        return item.id || item.path;
+      }
+
+      async function getPhotoSource(item) {
+        if (!item.chunk) {
+          return "/" + item.path.split("/").map(encodeURIComponent).join("/");
+        }
+        if (!chunkCache.has(item.chunk)) {
+          const response = await fetch("photos/" + selectedLibrary + "/" + item.chunk, { cache: "force-cache" });
+          if (!response.ok) throw new Error("Could not load " + item.chunk);
+          chunkCache.set(item.chunk, await response.json());
+        }
+        const chunk = chunkCache.get(item.chunk);
+        const image = chunk.photos[item.index];
+        if (!image || !image.data) throw new Error("Photo data is missing from " + item.chunk);
+        return "data:image/webp;base64," + image.data;
       }
 
       function updateArrowLinks() {
@@ -84,26 +108,34 @@
         const previousIndex = (currentIndex + photos.length - 1) % photos.length;
         const nextIndex = (currentIndex + 1) % photos.length;
         previous.href = "?library=" + encodeURIComponent(selectedLibrary) +
-          "&photo=" + encodeURIComponent(photos[previousIndex].path);
+          "&photo=" + encodeURIComponent(photoKey(photos[previousIndex]));
         next.href = "?library=" + encodeURIComponent(selectedLibrary) +
-          "&photo=" + encodeURIComponent(photos[nextIndex].path);
+          "&photo=" + encodeURIComponent(photoKey(photos[nextIndex]));
       }
 
-      function showPhoto(index, updateAddress) {
+      async function showPhoto(index, updateAddress) {
         currentIndex = (index + photos.length) % photos.length;
         const current = photos[currentIndex];
-        photo.src = photoUrl(current.path);
-        photo.alt = current.name;
-        photo.title = current.name;
-        photo.hidden = false;
-        status.textContent = currentIndex + 1 + " / " + photos.length;
+        photo.hidden = true;
+        status.textContent = "Loading photo…";
         updateArrowLinks();
 
-        if (updateAddress) {
-          const url = new URL(window.location.href);
-          url.searchParams.set("library", selectedLibrary);
-          url.searchParams.set("photo", current.path);
-          window.history.replaceState(null, "", url);
+        try {
+          photo.src = await getPhotoSource(current);
+          photo.alt = current.name;
+          photo.title = current.name;
+          photo.hidden = false;
+          status.textContent = (currentIndex + 1) + " / " + photos.length;
+
+          if (updateAddress) {
+            const url = new URL(window.location.href);
+            url.searchParams.set("library", selectedLibrary);
+            url.searchParams.set("photo", photoKey(current));
+            window.history.replaceState(null, "", url);
+          }
+        } catch (error) {
+          console.error("Could not load photo:", error);
+          status.textContent = "Could not load this photo right now.";
         }
       }
 
@@ -126,6 +158,7 @@
           const data = await response.json();
           if (!Array.isArray(data.tree)) throw new Error("GitHub did not return the repository file tree.");
 
+          const folder = "photos/" + selectedLibrary + "/";
           const extensions = [".avif", ".gif", ".jpg", ".jpeg", ".png", ".webp"];
           photos = data.tree
             .filter(entry => entry.type === "blob" && entry.path.toLowerCase().startsWith(folder))
@@ -133,10 +166,26 @@
             .map(entry => {
               const filename = entry.path.split("/").pop();
               const name = filename.slice(0, filename.lastIndexOf(".")).replaceAll("_", " ").replaceAll("-", " ");
-              return { path: entry.path, name: name };
-            })
-            .sort((a, b) => a.path.localeCompare(b.path));
+              return { path: entry.path, name: name, library: selectedLibrary };
+            });
 
+          try {
+            const manifestResponse = await fetch(folder + "manifest.json", { cache: "no-store" });
+            if (manifestResponse.ok) {
+              const manifest = await manifestResponse.json();
+              photos.push(...(manifest.photos || []).map(item => ({
+                id: item.id,
+                name: item.name,
+                chunk: item.chunk,
+                index: item.index,
+                library: selectedLibrary
+              })));
+            }
+          } catch (error) {
+            console.error("Could not load the photo manifest:", error);
+          }
+
+          photos.sort((a, b) => photoKey(a).localeCompare(photoKey(b)));
           if (photos.length === 0) {
             photo.hidden = true;
             controls.hidden = true;
@@ -145,7 +194,7 @@
           }
 
           const requestedPhoto = params.get("photo");
-          const requestedIndex = photos.findIndex(item => item.path === requestedPhoto);
+          const requestedIndex = photos.findIndex(item => photoKey(item) === requestedPhoto);
           currentIndex = requestedIndex >= 0 ? requestedIndex : Math.floor(Math.random() * photos.length);
           showPhoto(currentIndex, false);
         } catch (error) {
