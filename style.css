@@ -122,3 +122,25 @@ code, tt { font-family: "Courier New", monospace; }
   .intro-table, .intro-table tbody, .intro-table tr, .intro-table td { display: block; width: auto; }
   .photo-placeholder { min-height: 190px; }
 }
+
+
+/* Keep button rows centered when they appear on gallery pages. */
+.button-row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 6px;
+  width: min(100%, 276px);
+  margin: 12px auto;
+}
+.button-row img {
+  display: block;
+  width: 88px;
+  max-width: 100%;
+  aspect-ratio: 88 / 31;
+  height: auto;
+  object-fit: contain;
+  border: 0;
+}
+.footer-kaomoji { display: block; margin-top: 2px; }
