@@ -360,7 +360,7 @@
       }
 
       async function showFeaturedPhoto() {
-        const featured = allPhotos.find(item => item.id === "instagram-17956716930343309");
+        const featured = allPhotos.find(item => item.name === "17956716930343309.jpg");
         const link = document.getElementById("featured-photo-link");
         const image = document.getElementById("featured-photo");
         if (!featured || !link || !image) return;
