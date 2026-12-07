@@ -144,3 +144,20 @@ code, tt { font-family: "Courier New", monospace; }
   border: 0;
 }
 .footer-kaomoji { display: block; margin-top: 2px; }
+
+
+/* Shared raised button style for the centered gallery return links. */
+.gallery-home a,
+a.top-link-button {
+  display: inline-block;
+  padding: 4px 14px;
+  border: 2px outset #a9c5ec;
+  color: #78d8ff;
+  background: rgba(0, 16, 66, .55);
+  text-decoration: none;
+}
+.gallery-home a:hover,
+a.top-link-button:hover {
+  color: #ffff00;
+  background: #173c90;
+}
