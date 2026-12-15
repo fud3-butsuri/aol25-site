@@ -25,7 +25,7 @@
     <nav class="library-nav" aria-label="Photo libraries / 写真ライブラリ">
       <a href="thumbnails.html?library=library-1">Instagram / インスタグラム</a> |
       <a href="thumbnails.html?library=library-2">Library 2 / ライブラリ2</a> |
-      <a href="thumbnails.html?library=library-3">Library 3 / ライブラリ3</a> |
+      <a href="thumbnails.html?library=library-3">Misc. / その他</a> |
       <a href="index.html#top">TOP</a>
     </nav>
     <div class="button-row top-buttons" id="page-top-buttons" aria-label="Vintage web buttons / ヴィンテージボタン"></div>
@@ -87,7 +87,7 @@
 </script>
   <script>
   (async function(){
-    const labels={"library-1":"Instagram / インスタグラム","library-2":"Library 2 / ライブラリ2","library-3":"Library 3 / ライブラリ3"};
+    const labels={"library-1":"Instagram / インスタグラム","library-2":"Library 2 / ライブラリ2","library-3":"Misc. / その他"};
     const lib=new URLSearchParams(location.search).get("library")||"library-1";
     const title=document.getElementById("library-title"),status=document.getElementById("thumb-status"),grid=document.getElementById("thumb-grid");
     if(!labels[lib]){status.innerHTML="Unknown library<br>不明なライブラリ";return;}
