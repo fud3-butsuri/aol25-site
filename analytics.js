@@ -6,7 +6,7 @@
   if (!CLOUDFLARE_WEB_ANALYTICS_TOKEN) return;
 
   const beacon = document.createElement("script");
-  beacon.defer = true;
+  beacon.type = "module";
   beacon.src = "https://static.cloudflareinsights.com/beacon.min.js";
   beacon.setAttribute("data-cf-beacon", JSON.stringify({
     token: CLOUDFLARE_WEB_ANALYTICS_TOKEN
